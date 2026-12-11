@@ -34,3 +34,16 @@ figure figcaption{text-align:center}
 /* Show the login content at a readable size inside its thumbnail. */
 .guide-images .pc-login-crop{position:relative;width:min(100%,480px);aspect-ratio:5/4;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#f7f6f0}
 .guide-images .pc-login-crop img{position:absolute;left:-80%;top:-62.5%;width:260%;max-width:none;height:auto;max-height:none;margin:0}
+
+
+/* Swipe every step guide; keep vertical page scrolling and image taps native. */
+.guide-tabs{position:relative}
+.guide-track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .25s ease;touch-action:pan-x pan-y pinch-zoom}
+.guide-track::-webkit-scrollbar{display:none}
+.guide-track:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.guide-track>.guide-content{flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.guide-track.is-dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.guide-track img{-webkit-user-drag:none}
+.guide-swipe-hint{font-size:14px;color:var(--muted)}
+.guide-controls .guide-position{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.guide-track{scroll-behavior:auto;transition:none}}
