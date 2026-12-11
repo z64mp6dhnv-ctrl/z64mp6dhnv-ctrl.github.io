@@ -47,3 +47,24 @@ figure figcaption{text-align:center}
 .guide-swipe-hint{font-size:14px;color:var(--muted)}
 .guide-controls .guide-position{margin-left:auto;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.guide-track{scroll-behavior:auto;transition:none}}
+
+
+/* Keep the start of every slide stable, regardless of copy length. */
+.guide-track{gap:0}
+.guide-track>.guide-content{align-items:start;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;column-gap:clamp(32px,3.8vw,45px)}
+.guide-track .guide-images{align-items:flex-start}
+.guide-shot{position:relative;width:min(100%,480px);max-width:100%;margin-inline:auto}
+.phone .guide-shot{width:min(100%,240px)}
+.guide-shot .guide-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:24px;height:32px;padding:0;border:0;border-radius:10px;background:#eaf0e560;color:#68765f;font:28px/1 sans-serif;opacity:.6;z-index:2;cursor:pointer}
+.guide-arrow-prev{left:-28px}
+.guide-arrow-next{right:-28px}
+.guide-shot .guide-arrow:hover:not(:disabled){opacity:1;background:#eaf0e5}
+.guide-shot .guide-arrow:focus-visible{outline:2px solid var(--green);outline-offset:0;opacity:1}
+.guide-shot .guide-arrow:disabled{opacity:.18;cursor:default}
+@media(max-width:720px){
+ .guide-track>.guide-content{align-items:stretch}
+ .guide-track .guide-images{order:-1}
+ .guide-track .guide-images figure{order:-1}
+ .phone .guide-shot{width:min(100%,220px)}
+ .guide-shot .guide-arrow{display:none}
+}
