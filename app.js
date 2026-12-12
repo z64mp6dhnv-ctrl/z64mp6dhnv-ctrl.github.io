@@ -122,3 +122,46 @@ for(const root of document.querySelectorAll('[data-guide]')){
 }
 let toastTimer;function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3500)}
 document.querySelector('#copy-link').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);toast('공유 주소를 복사했어요.')}catch{const input=document.createElement('textarea');input.value=location.origin+location.pathname;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();let copied=false;try{copied=document.execCommand('copy')}catch{}input.remove();toast(copied?'공유 주소를 복사했어요.':'주소창의 주소를 복사해 주세요.')}});
+
+// Follow the current page section without changing anchor navigation or scroll position.
+(() => {
+  const header = document.querySelector('.header');
+  if (!header) return;
+  const entries = [...header.querySelectorAll('a[href^="#"]')]
+    .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(entry => entry.section);
+  if (!entries.length) return;
+  let selected = null;
+  let frame = null;
+  function update() {
+    frame = null;
+    const marker = header.getBoundingClientRect().bottom + 24;
+    const ordered = entries.map(entry => ({ ...entry, rect: entry.section.getBoundingClientRect() }))
+      .sort((a, b) => a.rect.top - b.rect.top);
+    let current = null;
+    for (const entry of ordered) {
+      if (entry.rect.top > marker) break;
+      current = entry;
+    }
+    if (current === ordered.at(-1) && current.rect.bottom <= marker) current = null;
+    const next = current?.link || null;
+    if (next === selected) return;
+    selected = next;
+    for (const { link } of entries) {
+      if (link === selected) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function schedule() {
+    if (frame === null) frame = requestAnimationFrame(update);
+  }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  addEventListener('hashchange', schedule);
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(header);
+    entries.forEach(({ section }) => observer.observe(section));
+  }
+  update();
+})();
